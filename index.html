@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Recurso interactivo sobre enlaces iónicos, covalentes y metálicos con aplicaciones ambientales."
+    />
+    <meta name="theme-color" content="#123b38" />
+    <title>Tipos de enlaces químicos | Fundamentos de química</title>
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!--
+      THESIS: Un laboratorio de aula vuelve visible el comportamiento de los electrones y rechaza la lección lineal de tarjetas repetidas.
+      OWN-WORLD: Pizarra verde profunda, papel mineral claro, trazos científicos, estaciones cromáticas y controles como instrumentos de laboratorio.
+      STORY: El estudiante observa qué hacen los electrones, prueba cada modelo, conecta la escala atómica con el ambiente y comprueba su comprensión.
+      FIRST VIEWPORT: Encabezado institucional compacto; titular y tres átomos manipulables ocupan un tablero oscuro; la acción principal inicia la primera estación.
+      FORM: Laboratorio didáctico interactivo, séptima dirección de exploración; seed bfe99b62.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <img src="assets/logo-cecar.png" alt="CECAR, Corporación Universitaria del Caribe" />
+      </a>
+      <p class="course-name">Fundamentos de química</p>
+      <button class="outline-button glossary-trigger" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" />
+          <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z" />
+        </svg>
+        Glosario
+      </button>
+    </header>
+
+    <div class="progress-track" aria-hidden="true">
+      <span id="reading-progress"></span>
+    </div>
+
+    <nav class="mobile-route" aria-label="Ruta de aprendizaje">
+      <a href="#inicio" data-section-link="inicio">Inicio</a>
+      <a href="#ionico" data-section-link="ionico">Iónico</a>
+      <a href="#covalente" data-section-link="covalente">Covalente</a>
+      <a href="#metalico" data-section-link="metalico">Metálico</a>
+      <a href="#sintesis" data-section-link="sintesis">Síntesis</a>
+    </nav>
+
+    <main id="contenido">
+      <section class="hero observed-section" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">¿Cómo se unen los átomos para formar el mundo que nos rodea?</h1>
+          <p class="hero-intro">
+            De la sal del océano al cobre de un cable: observa qué hacen los electrones y
+            descubre cómo una interacción atómica determina propiedades visibles.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#ionico">
+              Iniciar exploración
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg>
+            </a>
+            <button class="text-button" id="show-route" type="button" aria-expanded="false" aria-controls="learning-route">Ver qué aprenderé</button>
+          </div>
+        </div>
+
+        <div class="bond-stage" aria-label="Vista previa interactiva de los tres tipos de enlace">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <button class="atom-preview atom-na" type="button" data-preview="ionico" aria-label="Na transfiere: ver pista sobre enlace iónico">
+            <span class="atom-shell"><b>Na</b><i></i></span>
+            <span class="atom-label">transfiere</span>
+          </button>
+          <span class="electron-transfer" aria-hidden="true"></span>
+          <button class="atom-preview atom-cl" type="button" data-preview="ionico" aria-label="Cl recibe: ver pista sobre enlace iónico">
+            <span class="atom-shell"><b>Cl</b></span>
+            <span class="atom-label">recibe</span>
+          </button>
+          <button class="molecule-preview" type="button" data-preview="covalente">
+            <span class="molecule-bond" aria-hidden="true"></span>
+            <span class="mini-atom">O</span><span class="mini-atom">O</span>
+            <span class="atom-label">comparte</span>
+          </button>
+          <button class="metal-preview" type="button" data-preview="metalico" aria-label="Red positiva deslocaliza electrones: ver pista sobre enlace metálico">
+            <span aria-hidden="true"><i>+</i><i>+</i><i>+</i><i>+</i></span>
+            <span class="atom-label">deslocaliza</span>
+          </button>
+          <div class="stage-caption" id="preview-caption" role="status" aria-live="polite">
+            Selecciona un modelo para observar qué hacen sus electrones.
+          </div>
+        </div>
+
+        <div class="learning-route" id="learning-route" hidden>
+          <div class="learning-route-header">
+            <h2>Al finalizar podrás</h2>
+            <button id="close-route" type="button" aria-label="Cerrar objetivos">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <ul>
+            <li><span>Na → Cl</span> Explicar por qué el sodio transfiere un electrón al cloro.</li>
+            <li><span>C = O</span> Describir cómo los no metales comparten electrones.</li>
+            <li><span>Cu + e⁻</span> Relacionar electrones móviles con la conductividad.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="learning-layout">
+        <aside class="route-sidebar" aria-label="Progreso del recurso">
+          <div class="route-heading">
+            <span>Ruta de exploración</span>
+            <strong id="route-progress-label">0 de 4 estaciones</strong>
+          </div>
+          <ol>
+            <li><a href="#ionico" data-section-link="ionico"><span></span>Transferir</a></li>
+            <li><a href="#covalente" data-section-link="covalente"><span></span>Compartir</a></li>
+            <li><a href="#metalico" data-section-link="metalico"><span></span>Deslocalizar</a></li>
+            <li><a href="#sintesis" data-section-link="sintesis"><span></span>Comparar</a></li>
+          </ol>
+          <p>Tu avance se guarda en este dispositivo.</p>
+        </aside>
+
+        <div class="lesson-content">
+          <section class="lesson ionic observed-section" id="ionico" aria-labelledby="ionic-title">
+            <header class="lesson-heading">
+              <div>
+                <h2 id="ionic-title">Enlace iónico: transferencia de electrones</h2>
+              </div>
+              <p>
+                Un metal cede electrones y un no metal los recibe. Los iones resultantes se
+                atraen por sus cargas opuestas y forman una estructura ordenada.
+              </p>
+            </header>
+
+            <div class="concept-strip" aria-label="Criterio general del enlace iónico">
+              <strong>ΔEN &gt; 1,7</strong>
+              <span>Transferencia completa</span>
+              <span>Catión + anión</span>
+              <span>Red cristalina</span>
+            </div>
+
+            <div class="interactive-board ionic-board">
+              <div class="board-instructions">
+                <div>
+                  <h3>Formación del cloruro de sodio</h3>
+                  <p>Avanza por el proceso y observa qué cambia en cada átomo.</p>
+                </div>
+                <span class="interaction-cue"><i></i> Interactúa con el modelo</span>
+              </div>
+
+              <div class="ionic-simulation" id="ionic-simulation" data-step="1">
+                <div class="ion-atom sodium" aria-label="Átomo de sodio">
+                  <span class="ion-symbol">Na</span>
+                  <span class="ion-charge" aria-hidden="true">+</span>
+                  <span class="valence-electron" aria-hidden="true">e⁻</span>
+                </div>
+                <div class="transfer-path" aria-hidden="true">
+                  <span></span>
+                  <svg viewBox="0 0 160 32"><path d="M3 16h148m-15-11 15 11-15 11" /></svg>
+                </div>
+                <div class="ion-atom chlorine" aria-label="Átomo de cloro">
+                  <span class="ion-symbol">Cl</span>
+                  <span class="ion-charge" aria-hidden="true">−</span>
+                  <span class="electron-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+
+              <div class="step-explanation" aria-live="polite">
+                <span id="ionic-step-count">Paso 1 de 4</span>
+                <div>
+                  <h4 id="ionic-step-title">El sodio puede ceder</h4>
+                  <p id="ionic-step-text">
+                    Su configuración [Ne]3s¹ deja un único electrón de valencia. Al perderlo,
+                    alcanza una configuración estable y se convierte en Na⁺.
+                  </p>
+                </div>
+                <div class="step-controls">
+                  <button class="icon-button" id="ionic-prev" type="button" aria-label="Paso anterior" disabled>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+                  </button>
+                  <button class="step-next" id="ionic-next" type="button">Siguiente paso</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="application-spread">
+              <div class="application-intro">
+                <h3>Del modelo al ambiente</h3>
+                <p>
+                  La tabla periódica permite anticipar estas uniones: metales de los grupos 1 o
+                  2 suelen formar compuestos iónicos con no metales de los grupos 16 o 17.
+                </p>
+              </div>
+              <article>
+                <span class="formula">KNO₃ · CaSO₄</span>
+                <h4>Nutrientes en el suelo</h4>
+                <p>Al disolverse, sus iones quedan disponibles para el crecimiento vegetal.</p>
+              </article>
+              <article>
+                <span class="formula">Ca²⁺ + CO₃²⁻</span>
+                <h4>Estructuras marinas</h4>
+                <p>Corales y moluscos forman CaCO₃, componente de conchas y roca caliza.</p>
+              </article>
+            </div>
+
+            <div class="crystal-lab">
+              <div class="crystal-copy">
+                <h3>Explora la red cristalina</h3>
+                <p>Selecciona una partícula o la estructura para identificar su función.</p>
+                <div class="hotspot-readout" id="crystal-readout" role="status" aria-live="polite">
+                  <strong>Red de NaCl</strong>
+                  <span>Las cargas se alternan para maximizar la atracción y estabilizar el sólido.</span>
+                </div>
+              </div>
+              <div class="crystal-model" aria-label="Modelo interactivo de una red cristalina de cloruro de sodio">
+                <button class="crystal-node cation" type="button" data-crystal="cation" aria-label="Identificar catión Na más"><span>Na<sup>+</sup></span></button>
+                <button class="crystal-node anion" type="button" data-crystal="anion" aria-label="Identificar anión Cl menos"><span>Cl<sup>−</sup></span></button>
+                <button class="crystal-node cation" type="button" data-crystal="cation" aria-label="Identificar catión Na más"><span>Na<sup>+</sup></span></button>
+                <button class="crystal-node anion" type="button" data-crystal="anion" aria-label="Identificar anión Cl menos"><span>Cl<sup>−</sup></span></button>
+                <button class="crystal-node cation" type="button" data-crystal="cation" aria-label="Identificar catión Na más"><span>Na<sup>+</sup></span></button>
+                <button class="crystal-node anion" type="button" data-crystal="anion" aria-label="Identificar anión Cl menos"><span>Cl<sup>−</sup></span></button>
+                <button class="structure-hotspot" type="button" data-crystal="structure">Estructura completa</button>
+              </div>
+            </div>
+
+            <fieldset class="knowledge-check" data-quiz="ionic">
+              <legend>Comprueba tu comprensión</legend>
+              <p>La alta temperatura de fusión de la sal común (801 °C) se debe a que:</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="ionic-quiz" value="a" /> <span>Las moléculas de NaCl son muy pesadas.</span></label>
+                <label><input type="radio" name="ionic-quiz" value="b" /> <span>Se necesita mucha energía para superar las atracciones de la red.</span></label>
+                <label><input type="radio" name="ionic-quiz" value="c" /> <span>Los electrones se mueven libremente entre los iones.</span></label>
+                <label><input type="radio" name="ionic-quiz" value="d" /> <span>La sal conduce muy bien el calor.</span></label>
+              </div>
+              <button class="check-button" type="button">Comprobar respuesta</button>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </fieldset>
+          </section>
+
+          <section class="lesson covalent observed-section" id="covalente" aria-labelledby="covalent-title">
+            <header class="lesson-heading">
+              <div>
+                <h2 id="covalent-title">Enlace covalente: electrones compartidos</h2>
+              </div>
+              <p>
+                Dos átomos no metálicos comparten pares de electrones. La electronegatividad
+                indica si esa compartición será equitativa o estará desplazada.
+              </p>
+            </header>
+
+            <div class="polarity-scale" aria-label="Escala para clasificar enlaces por diferencia de electronegatividad">
+              <div><strong>0</strong><span>Apolar</span></div>
+              <div><strong>0,4</strong><span>Polar</span></div>
+              <div><strong>1,7</strong><span>Iónico</span></div>
+              <i aria-hidden="true"></i>
+            </div>
+
+            <div class="comparison-lab">
+              <div class="comparison-visual" id="polarity-visual">
+                <div class="apolar-molecule" aria-label="Molécula de oxígeno apolar">
+                  <span>O</span><i></i><span>O</span>
+                </div>
+                <div class="polar-molecule" aria-label="Molécula de agua polar">
+                  <span class="hydrogen">H<sup>δ+</sup></span>
+                  <span class="oxygen">O<sup>δ−</sup></span>
+                  <span class="hydrogen">H<sup>δ+</sup></span>
+                </div>
+                <div class="electron-cloud" aria-hidden="true"></div>
+              </div>
+              <div class="comparison-control">
+                <div class="comparison-labels"><span>Apolar</span><span>Polar</span></div>
+                <input id="polarity-slider" type="range" min="0" max="100" value="0" aria-label="Comparar compartición apolar y polar" />
+                <h3 id="polarity-title">Compartición equitativa</h3>
+                <p id="polarity-text">
+                  En O₂, ambos átomos tienen la misma electronegatividad. La nube electrónica
+                  se distribuye simétricamente y no aparecen polos de carga.
+                </p>
+              </div>
+            </div>
+
+            <div class="molecule-stories">
+              <article class="co2-story">
+                <div class="molecule-mark">O = C = O</div>
+                <div>
+                  <h3>Dióxido de carbono</h3>
+                  <p>
+                    Cada enlace C=O es polar, pero la geometría lineal cancela los dipolos. La
+                    molécula completa es apolar y participa en el ciclo del carbono.
+                  </p>
+                </div>
+              </article>
+              <article class="water-story">
+                <div class="molecule-mark">H \ O / H</div>
+                <div>
+                  <h3>Agua</h3>
+                  <p>
+                    Su geometría angular produce un dipolo neto. Puede formar puentes de
+                    hidrógeno y disolver sustancias iónicas o polares.
+                  </p>
+                </div>
+              </article>
+              <article class="methane-story">
+                <div class="molecule-mark">CH₄</div>
+                <div>
+                  <h3>Metano</h3>
+                  <p>
+                    Su simetría tetraédrica cancela la polaridad de los enlaces. Es un gas de
+                    efecto invernadero generado en descomposición anaeróbica.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="sequence-lab">
+              <div class="sequence-heading">
+                <div>
+                  <h3>Clasifica el enlace de HCl</h3>
+                  <p>Ordena el razonamiento con los controles de cada paso.</p>
+                </div>
+                <span id="sequence-status" role="status">Orden actual sin verificar</span>
+              </div>
+              <ol id="sequence-list">
+                <li data-order="3"><span class="drag-handle" aria-hidden="true"></span><p>Comparar el resultado con los rangos establecidos.</p><span class="move-controls"><button type="button" data-move="up" aria-label="Mover hacia arriba"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></button><button type="button" data-move="down" aria-label="Mover hacia abajo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></button></span></li>
+                <li data-order="1"><span class="drag-handle" aria-hidden="true"></span><p>Obtener las electronegatividades: H (2,20) y Cl (3,16).</p><span class="move-controls"><button type="button" data-move="up" aria-label="Mover hacia arriba"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></button><button type="button" data-move="down" aria-label="Mover hacia abajo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></button></span></li>
+                <li data-order="4"><span class="drag-handle" aria-hidden="true"></span><p>Clasificar: 0,4 ≤ 0,96 &lt; 1,7, por tanto H–Cl es covalente polar.</p><span class="move-controls"><button type="button" data-move="up" aria-label="Mover hacia arriba"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></button><button type="button" data-move="down" aria-label="Mover hacia abajo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></button></span></li>
+                <li data-order="2"><span class="drag-handle" aria-hidden="true"></span><p>Calcular la diferencia: ΔEN = 3,16 − 2,20 = 0,96.</p><span class="move-controls"><button type="button" data-move="up" aria-label="Mover hacia arriba"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" /></svg></button><button type="button" data-move="down" aria-label="Mover hacia abajo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" /></svg></button></span></li>
+              </ol>
+              <button class="check-button" id="check-sequence" type="button">Verificar orden</button>
+            </div>
+
+            <fieldset class="knowledge-check" data-quiz="covalent">
+              <legend>Comprueba tu comprensión</legend>
+              <p>¿Por qué el agua puede disolver NaCl, pero el aceite apolar no?</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="covalent-quiz" value="a" /> <span>Porque el agua y la sal tienen la misma densidad.</span></label>
+                <label><input type="radio" name="covalent-quiz" value="b" /> <span>Los polos del agua atraen, rodean y separan los iones de la red.</span></label>
+                <label><input type="radio" name="covalent-quiz" value="c" /> <span>Porque el aceite tiene enlaces más fuertes.</span></label>
+                <label><input type="radio" name="covalent-quiz" value="d" /> <span>Porque el agua es líquida y el aceite es viscoso.</span></label>
+              </div>
+              <button class="check-button" type="button">Comprobar respuesta</button>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </fieldset>
+          </section>
+
+          <section class="lesson metallic observed-section" id="metalico" aria-labelledby="metallic-title">
+            <header class="lesson-heading">
+              <div>
+                <h2 id="metallic-title">Enlace metálico: electrones deslocalizados</h2>
+              </div>
+              <p>
+                Los cationes metálicos permanecen ordenados mientras sus electrones de
+                valencia circulan por toda la estructura como un mar compartido.
+              </p>
+            </header>
+
+            <div class="electron-sea-lab">
+              <div class="metal-model" id="metal-model" aria-label="Modelo animado del mar de electrones">
+                <span class="metal-ion">Cu<sup>+</sup></span><span class="metal-ion">Cu<sup>+</sup></span><span class="metal-ion">Cu<sup>+</sup></span>
+                <span class="metal-ion">Cu<sup>+</sup></span><span class="metal-ion">Cu<sup>+</sup></span><span class="metal-ion">Cu<sup>+</sup></span>
+                <i class="free-electron e1">e⁻</i><i class="free-electron e2">e⁻</i><i class="free-electron e3">e⁻</i><i class="free-electron e4">e⁻</i><i class="free-electron e5">e⁻</i>
+                <button class="model-label ion-label" type="button" data-metal-info="ion">Catión metálico</button>
+                <button class="model-label electron-label" type="button" data-metal-info="electron">Electrones deslocalizados</button>
+              </div>
+              <div class="metal-explanation">
+                <span>Modelo dinámico</span>
+                <h3 id="metal-info-title">Un enlace colectivo</h3>
+                <p id="metal-info-text">
+                  Ningún electrón de valencia pertenece a un átomo específico. Su movilidad
+                  mantiene unidos los cationes y explica varias propiedades de los metales.
+                </p>
+                <button class="outline-dark-button" id="toggle-electrons" type="button" aria-pressed="false">Pausar electrones</button>
+                <p class="motion-note">Movimiento reducido: los electrones se muestran en posiciones fijas.</p>
+              </div>
+            </div>
+
+            <div class="property-workbench">
+              <div>
+                <h3>¿Qué propiedad quieres explicar?</h3>
+                <p>Selecciona una propiedad y conecta la observación con el modelo atómico.</p>
+              </div>
+              <div class="property-tabs" role="tablist" aria-label="Propiedades de los metales">
+                <button role="tab" aria-selected="true" aria-controls="property-panel" data-property="conductivity" type="button">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z" /></svg>
+                  Conductividad
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="property-panel" data-property="malleability" type="button">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l7-7m2-10 8 8-4 4-8-8 4-4ZM3 17l4 4" /></svg>
+                  Maleabilidad
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="property-panel" data-property="shine" type="button">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Zm6 12 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z" /></svg>
+                  Brillo
+                </button>
+              </div>
+              <div class="property-panel" id="property-panel" role="tabpanel">
+                <strong id="property-title">La carga encuentra un camino</strong>
+                <p id="property-text">Los electrones deslocalizados se desplazan en respuesta a un campo eléctrico y transportan carga a través del metal.</p>
+                <div class="property-demo conductivity-demo" id="property-demo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+
+            <div class="environment-note">
+              <div class="element-stack" aria-hidden="true"><span>Hg</span><span>Pb</span><span>Cd</span></div>
+              <div>
+                <h3>Cuando el metal cambia de estado</h3>
+                <p>
+                  Mercurio, plomo y cadmio presentan enlace metálico en estado elemental. Al
+                  perder electrones pueden formar cationes solubles, como Hg²⁺ o Pb²⁺, capaces
+                  de incorporarse a organismos acuáticos y producir efectos tóxicos.
+                </p>
+              </div>
+              <div class="insight-chip"><strong>Clave ambiental</strong><span>Estado químico ≠ elemento aislado</span></div>
+            </div>
+
+            <fieldset class="knowledge-check" data-quiz="metallic">
+              <legend>Comprueba tu comprensión</legend>
+              <p>A diferencia de los sólidos iónicos, los metales sólidos conducen porque:</p>
+              <div class="quiz-options">
+                <label><input type="radio" name="metallic-quiz" value="a" /> <span>Sus iones positivos se mueven por la red.</span></label>
+                <label><input type="radio" name="metallic-quiz" value="b" /> <span>Tienen electrones de valencia móviles y deslocalizados.</span></label>
+                <label><input type="radio" name="metallic-quiz" value="c" /> <span>Se disuelven fácilmente en agua.</span></label>
+                <label><input type="radio" name="metallic-quiz" value="d" /> <span>Sus átomos están muy separados entre sí.</span></label>
+              </div>
+              <button class="check-button" type="button">Comprobar respuesta</button>
+              <div class="feedback" role="status" aria-live="polite"></div>
+            </fieldset>
+          </section>
+
+          <section class="lesson synthesis observed-section" id="sintesis" aria-labelledby="synthesis-title">
+            <header class="synthesis-heading">
+              <div>
+                <h2 id="synthesis-title">Tres formas de unir la materia</h2>
+              </div>
+              <p>
+                La pregunta decisiva siempre es la misma: ¿los electrones se transfieren, se
+                comparten o quedan deslocalizados?
+              </p>
+            </header>
+
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <caption>Comparación de los principales tipos de enlace</caption>
+                <thead>
+                  <tr><th scope="col">Característica</th><th scope="col"><button type="button" data-column="ionic">Iónico <span>+</span></button></th><th scope="col"><button type="button" data-column="covalent">Covalente <span>+</span></button></th><th scope="col"><button type="button" data-column="metallic">Metálico <span>+</span></button></th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Partículas</th><td>Cationes y aniones</td><td>Átomos neutros</td><td>Cationes y e⁻ deslocalizados</td></tr>
+                  <tr><th scope="row">Mecanismo</th><td>Transferencia</td><td>Compartición</td><td>Mar de electrones</td></tr>
+                  <tr><th scope="row">Δ electronegatividad</th><td>Alta, &gt; 1,7</td><td>Baja o intermedia, &lt; 1,7</td><td>Muy baja</td></tr>
+                  <tr><th scope="row">Propiedades</th><td>Duros, frágiles, altos puntos de fusión; conducen fundidos o disueltos.</td><td>Muy variables; la solubilidad depende de la polaridad.</td><td>Dúctiles, maleables, brillantes y buenos conductores.</td></tr>
+                </tbody>
+              </table>
+              <p class="table-hint">Selecciona un tipo de enlace para destacarlo.</p>
+            </div>
+
+            <div class="decision-tool">
+              <div>
+                <h3>Predice a partir de la evidencia</h3>
+                <p>Selecciona la observación y revela el modelo de enlace más probable.</p>
+              </div>
+              <div class="evidence-options" role="group" aria-label="Observaciones para predecir enlaces">
+                <button type="button" data-prediction="ionic">Se disuelve y libera iones</button>
+                <button type="button" data-prediction="covalent">Forma moléculas discretas</button>
+                <button type="button" data-prediction="metallic">Conduce como sólido</button>
+              </div>
+              <div class="prediction-result" id="prediction-result" role="status">
+                <span>?</span><p>Elige una evidencia para formular una predicción.</p>
+              </div>
+            </div>
+
+            <div class="self-check">
+              <div>
+                <h3>Antes de cerrar, comprueba lo que puedes explicar</h3>
+                <p>Marca cada afirmación cuando puedas justificarla con tus propias palabras.</p>
+              </div>
+              <div class="checklist" id="self-checklist">
+                <label><input type="checkbox" /> <span>Puedo predecir un enlace usando la tabla periódica.</span></label>
+                <label><input type="checkbox" /> <span>Puedo explicar por qué la sal se disuelve en agua.</span></label>
+                <label><input type="checkbox" /> <span>Puedo relacionar la conductividad del cobre con sus electrones.</span></label>
+              </div>
+              <div class="completion-meter" aria-live="polite"><span id="completion-fill"></span><strong id="completion-text">0 de 3</strong></div>
+            </div>
+
+            <div class="next-concept">
+              <div class="inside-between" aria-hidden="true">
+                <span class="inside-dot">H</span><i></i><span class="inside-dot">O</span>
+                <b>Dentro</b><em>Entre</em>
+              </div>
+              <div>
+                <h3>De los enlaces a las fuerzas</h3>
+                <p>
+                  Ya diferencias los enlaces <strong>dentro</strong> de una estructura. El paso
+                  siguiente es estudiar las fuerzas <strong>entre</strong> moléculas, responsables
+                  de que el agua sea líquida en condiciones ambientales.
+                </p>
+              </div>
+            </div>
+
+            <div class="resource-footer">
+              <div>
+                <h3>Continúa explorando</h3>
+                <a href="https://phet.colorado.edu/es/simulation/build-a-molecule" target="_blank" rel="noopener noreferrer">Construye una molécula en PhET <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+                <button class="text-button glossary-trigger" type="button" aria-haspopup="dialog">Repasar el glosario</button>
+              </div>
+              <details>
+                <summary>Fuentes y lecturas recomendadas</summary>
+                <ul>
+                  <li>Brown, T. L. et al. (2014). <cite>Química: la ciencia central</cite> (12.ª ed.). Pearson.</li>
+                  <li>Chang, R. y Goldsby, K. A. (2017). <cite>Química</cite> (12.ª ed.). McGraw-Hill.</li>
+                  <li>Petrucci, R. H. et al. (2011). <cite>Química general</cite> (10.ª ed.). Pearson.</li>
+                </ul>
+              </details>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <img src="assets/logo-cecar.png" alt="CECAR" />
+      <p>Recurso educativo digital · Fundamentos de química</p>
+      <a href="#inicio">Volver al inicio</a>
+    </footer>
+
+    <dialog class="glossary-dialog" id="glossary-dialog" aria-labelledby="glossary-title">
+      <div class="dialog-header">
+        <div>
+          <p>Consulta rápida</p>
+          <h2 id="glossary-title">Glosario de enlaces</h2>
+        </div>
+        <button class="dialog-close" type="button" aria-label="Cerrar glosario">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <label class="glossary-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m16 16 5 5" /></svg>
+        <span class="sr-only">Buscar concepto</span>
+        <input id="glossary-search" type="search" placeholder="Buscar un concepto..." autocomplete="off" />
+      </label>
+      <div class="glossary-list" id="glossary-list">
+        <article data-term="anion ion negativo cloruro"><h3>Anión</h3><p>Átomo o grupo que gana electrones y adquiere carga negativa. Ejemplo: Cl⁻.</p></article>
+        <article data-term="cation ion positivo sodio"><h3>Catión</h3><p>Átomo o grupo que pierde electrones y adquiere carga positiva. Ejemplo: Na⁺.</p></article>
+        <article data-term="electronegatividad electrones enlace"><h3>Electronegatividad</h3><p>Capacidad de un átomo para atraer hacia sí los electrones de un enlace.</p></article>
+        <article data-term="enlace covalente polar dipolo"><h3>Enlace covalente polar</h3><p>Compartición desigual que genera cargas parciales δ⁺ y δ⁻.</p></article>
+        <article data-term="mar electrones metalico deslocalizados"><h3>Mar de electrones</h3><p>Modelo donde los electrones de valencia se mueven alrededor de una red de cationes metálicos.</p></article>
+        <article data-term="red cristalina iones solido"><h3>Red cristalina</h3><p>Estructura tridimensional ordenada y repetitiva de iones o átomos en un sólido.</p></article>
+      </div>
+      <p class="empty-search" id="empty-search" hidden>No hay conceptos que coincidan con esa búsqueda.</p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

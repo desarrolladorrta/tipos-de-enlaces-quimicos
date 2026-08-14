@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-14T14:56:57.1059316Z",
+  "title": "Design System: Tipos de enlaces químicos",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "ambient-system",
+        "value": "0 1rem 2.75rem -1.75rem rgb(18 59 56 / 36%)",
+        "purpose": "Laboratorios principales, panel de objetivos, toast y otros instrumentos elevados."
+      },
+      {
+        "name": "action-lift",
+        "value": "0 0.8rem 1.75rem -1.15rem rgb(0 0 0 / 60%)",
+        "purpose": "Elevación breve de la acción principal amarilla."
+      },
+      {
+        "name": "stage-depth",
+        "value": "0 2rem 5rem -2.5rem rgb(0 0 0 / 65%)",
+        "purpose": "Separación del escenario atómico respecto de la pizarra del hero."
+      },
+      {
+        "name": "modal-depth",
+        "value": "0 2rem 6rem -2rem rgb(0 0 0 / 75%)",
+        "purpose": "Profundidad exclusiva del diálogo de glosario."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Transferencias, cambios de modelo y transformaciones físicas con desaceleración marcada."
+      },
+      {
+        "name": "state-fast",
+        "value": "160ms ease-out",
+        "purpose": "Respuesta de fondo y desplazamiento en acciones principales."
+      },
+      {
+        "name": "state-standard",
+        "value": "180ms ease-out",
+        "purpose": "Bordes, escala y apariciones breves de controles y partículas."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms; 1 iteration",
+        "purpose": "Sustituye animaciones y transiciones cuando el usuario solicita movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1080px"
+      },
+      {
+        "name": "tablet-mobile-route",
+        "value": "820px"
+      },
+      {
+        "name": "mobile",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "Acción principal amarilla para iniciar o avanzar en una exploración.",
+      "html": "<button class=\"ds-button-action\" type=\"button\">Iniciar exploración <span aria-hidden=\"true\">›</span></button>",
+      "css": ".ds-button-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.2rem; padding: 0.75rem 1.2rem; color: #153330; background: #f3b657; border: 0; border-radius: var(--radius-sm, 0.5rem); box-shadow: 0 0.8rem 1.75rem -1.15rem rgb(0 0 0 / 60%); font-family: \"Source Sans 3\", \"Segoe UI\", sans-serif; font-weight: 700; cursor: pointer; transition: background 160ms ease-out, transform 160ms ease-out; } .ds-button-action:hover { background: #ffc66e; transform: translateY(-2px); } .ds-button-action:focus-visible { outline: 3px solid #f3b657; outline-offset: 4px; } .ds-button-action:active { transform: translateY(0); }"
+    },
+    {
+      "name": "Dark Check Button",
+      "kind": "button",
+      "refersTo": "button-dark",
+      "description": "Acción de comprobación sobre superficies claras.",
+      "html": "<button class=\"ds-button-dark\" type=\"button\">Comprobar respuesta</button>",
+      "css": ".ds-button-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; padding: 0.75rem 1.2rem; color: #fff; background: var(--board, #123b38); border: 0; border-radius: var(--radius-sm, 0.5rem); font-family: \"Source Sans 3\", \"Segoe UI\", sans-serif; font-weight: 700; cursor: pointer; transition: background 160ms ease-out; } .ds-button-dark:hover { background: #1b514b; } .ds-button-dark:focus-visible { outline: 3px solid #f3b657; outline-offset: 4px; } .ds-button-dark:active { background: var(--board-light, #1c514b); }"
+    },
+    {
+      "name": "Outline Utility Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Control auxiliar sobre pizarra para glosario o funciones del modelo.",
+      "html": "<div class=\"ds-board-sample\"><button class=\"ds-button-outline\" type=\"button\">Glosario</button></div>",
+      "css": ".ds-board-sample { display: inline-flex; padding: 1rem; background: var(--board, #123b38); } .ds-button-outline { min-height: 2.75rem; padding: 0.5rem 0.9rem; color: #fff; background: transparent; border: 1px solid rgb(255 255 255 / 38%); border-radius: var(--radius-sm, 0.5rem); font-family: \"Source Sans 3\", \"Segoe UI\", sans-serif; cursor: pointer; } .ds-button-outline:hover { background: rgb(255 255 255 / 9%); border-color: rgb(255 255 255 / 75%); } .ds-button-outline:focus-visible { outline: 3px solid #f3b657; outline-offset: 4px; } .ds-button-outline:active { background: rgb(255 255 255 / 14%); }"
+    },
+    {
+      "name": "Mobile Route Chip",
+      "kind": "chip",
+      "refersTo": "route-chip",
+      "description": "Navegación compacta y desplazable para la ruta de aprendizaje móvil.",
+      "html": "<nav class=\"ds-route\" aria-label=\"Ruta de aprendizaje\"><a href=\"#\">Inicio</a><a class=\"ds-active\" href=\"#\">Iónico</a><a href=\"#\">Covalente</a></nav>",
+      "css": ".ds-route { display: flex; gap: 0.25rem; padding: 0.55rem 1rem; overflow-x: auto; background: #fff; border-bottom: 1px solid #ccd7d0; font-family: \"Source Sans 3\", \"Segoe UI\", sans-serif; } .ds-route a { flex: none; padding: 0.45rem 0.7rem; color: var(--ink-soft, #526a66); border-radius: 10rem; font-size: 0.82rem; font-weight: 700; text-decoration: none; } .ds-route a:hover { background: #eef1e9; } .ds-route a:focus-visible { outline: 3px solid #f3b657; outline-offset: 2px; } .ds-route a.ds-active { color: #fff; background: var(--board, #123b38); }"
+    },
+    {
+      "name": "Knowledge Check Card",
+      "kind": "card",
+      "refersTo": "card-knowledge",
+      "description": "Contenedor plano para una pregunta, opciones y retroalimentación inmediata.",
+      "html": "<fieldset class=\"ds-knowledge\"><legend>Comprueba tu comprensión</legend><p>¿Qué hacen los electrones en este enlace?</p><label><input type=\"radio\" name=\"ds-answer\" /> <span>Selecciona una explicación.</span></label></fieldset>",
+      "css": ".ds-knowledge { margin: 0; padding: clamp(1.5rem, 4vw, 2.75rem); color: var(--ink, #17312f); background: #fff; border: 1px solid #ccd7d0; border-radius: var(--radius-md, 0.875rem); font-family: \"Source Sans 3\", \"Segoe UI\", sans-serif; } .ds-knowledge legend { padding: 0 0.45rem; color: var(--ink-soft, #526a66); font-size: 0.83rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; } .ds-knowledge p { max-width: 56ch; font-family: \"Bricolage Grotesque\", \"Trebuchet MS\", sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.25; } .ds-knowledge label { display: flex; gap: 0.75rem; padding: 0.9rem; background: #f6f8f4; border: 1px solid #d4ddd7; border-radius: var(--radius-sm, 0.5rem); cursor: pointer; } .ds-knowledge label:hover { border-color: #8aa198; } .ds-knowledge input { accent-color: var(--board, #123b38); } .ds-knowledge input:focus-visible { outline: 3px solid #f3b657; outline-offset: 4px; }"
+    },
+    {
+      "name": "Glossary Search Field",
+      "kind": "input",
+      "refersTo": "input-glossary",
+      "description": "Búsqueda compacta para filtrar conceptos dentro del diálogo de glosario.",
+      "html": "<label class=\"ds-search\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m16 16 5 5\"/></svg><span class=\"ds-sr-only\">Buscar concepto</span><input type=\"search\" placeholder=\"Buscar un concepto...\" /></label>",
+      "css": ".ds-search { display: flex; gap: 0.65rem; align-items: center; padding: 0.65rem 0.8rem; color: var(--ink, #17312f); background: #fff; border: 1px solid #ccd7d0; border-radius: var(--radius-sm, 0.5rem); font-family: \"Source Sans 3\", \"Segoe UI\", sans-serif; } .ds-search svg { width: 1.2rem; fill: none; stroke: var(--ink-soft, #526a66); stroke-linecap: round; stroke-width: 1.7; } .ds-search input { width: 100%; color: inherit; background: transparent; border: 0; outline: 0; font: inherit; } .ds-search:focus-within { outline: 3px solid #f3b657; outline-offset: 4px; } .ds-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Laboratorio de aula",
+    "overview": "La interfaz convierte una lección de química en una mesa de observación: una pizarra verde profunda presenta el fenómeno, el papel mineral sostiene la lectura y los modelos se comportan como instrumentos que el estudiante puede activar. El carácter es moderno, académico y cercano; la expresión científica nace de retículas, órbitas, partículas, fórmulas y estados manipulables, no de decoración ajena al contenido.\n\nLa densidad es guiada y espaciosa. Cada estación alterna explicación breve, modelo visual, aplicación y comprobación, con suficiente contraste material para mantener visible la secuencia. La identidad institucional permanece contenida en el encabezado y el pie, mientras el lenguaje del laboratorio conduce la experiencia.",
+    "keyCharacteristics": [
+      "Pizarra oscura para apertura, demostraciones y decisiones de alto contraste.",
+      "Papel claro y superficies blancas para lectura prolongada y evaluación.",
+      "Un color estable por familia de enlace, siempre unido a texto, símbolos o estructura.",
+      "Diagramas científicos construidos con geometría de interfaz y movimiento explicativo.",
+      "Controles táctiles, legibles y con foco visible para trabajo autónomo."
+    ],
+    "rules": [
+      {
+        "name": "The Station Color Rule",
+        "body": "Iónico, covalente y metálico conservan su acento propio; el amarillo de acción no sustituye esos significados.",
+        "section": "colors"
+      },
+      {
+        "name": "The Board and Paper Rule",
+        "body": "La pizarra concentra inmersión y manipulación; el papel concentra lectura y comparación.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Bricolage Grotesque nombra y estructura; Source Sans 3 explica y guía. No se intercambian sus funciones en texto corrido.",
+        "section": "typography"
+      },
+      {
+        "name": "The Guided Sequence Rule",
+        "body": "La composición puede colapsar, pero explicación, interacción, aplicación y comprobación mantienen siempre ese orden de lectura.",
+        "section": "layout"
+      },
+      {
+        "name": "The Selective Elevation Rule",
+        "body": "Las superficies de lectura permanecen planas; solo se elevan los instrumentos, las capas temporales y los focos de interacción.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Instrument Shape Rule",
+        "body": "Los radios amplios pertenecen a estaciones completas; los controles internos usan el radio compacto y los objetos atómicos conservan geometría circular.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do usar la pizarra para introducir o manipular un fenómeno y el papel para desarrollarlo con calma.",
+      "Do mantener el acento iónico, covalente o metálico junto a una señal textual, simbólica o estructural.",
+      "Do construir modelos con círculos, líneas, retículas y partículas coherentes con el lenguaje existente.",
+      "Do conservar el foco visible y respetar la reducción de movimiento en toda interacción nueva.",
+      "Do apilar los bloques sin alterar la secuencia pedagógica cuando disminuye el ancho disponible."
+    ],
+    "donts": [
+      "Don't convertir el amarillo de acción en un cuarto color de contenido químico.",
+      "Don't elevar todas las tarjetas ni reemplazar la jerarquía tonal por sombras generalizadas.",
+      "Don't usar Bricolage Grotesque para párrafos largos o Source Sans 3 para los títulos protagonistas.",
+      "Don't depender solo del color para comunicar avance, selección, corrección o tipo de enlace.",
+      "Don't añadir fotografía o ilustración ornamental cuando el fenómeno puede explicarse con el sistema gráfico científico existente."
+    ]
+  }
+}
